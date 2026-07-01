@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBSE – Class XII Result 2025-26 | CMSHRI Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dbse-blue:#003580;
+  --dbse-blue-mid:#004fa3;
+  --dbse-blue-light:#e8f0fb;
+  --dbse-red:#c0392b;
+  --dbse-gold:#e8a020;
+  --dbse-green:#1a7a3c;
+  --dbse-green-light:#e8f5ee;
+  --dbse-gray:#f4f6f9;
+  --dbse-border:#d0d8e8;
+  --text-main:#1a1a2e;
+  --text-mid:#3d4a6b;
+  --text-soft:#6b7a99;
+  --white:#ffffff;
+}
+body{font-family:'Noto Sans',sans-serif;background:#eef2f8;color:var(--text-main);min-height:100vh;font-size:15px}
+
+/* ── GOV TOP BAR ── */
+.gov-bar{background:#fff;border-bottom:3px solid var(--dbse-blue);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:44px}
+.gov-bar-left{display:flex;align-items:center;gap:10px}
+.ashoka{font-size:1.5rem}
+.gov-text{font-size:0.72rem;color:var(--text-mid);line-height:1.3}
+.gov-text strong{display:block;font-size:0.78rem;color:var(--dbse-blue)}
+.gov-bar-right{font-size:0.68rem;color:var(--text-soft);text-align:right;line-height:1.4}
+
+/* ── DBSE HEADER ── */
+.dbse-header{background:linear-gradient(135deg,var(--dbse-blue) 0%,var(--dbse-blue-mid) 100%);color:#fff;padding:0}
+.header-main{display:flex;align-items:center;gap:1.2rem;padding:0.9rem 1.5rem}
+.header-logo{width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.header-logo img{width:56px;height:56px;object-fit:contain}
+.header-logo-fallback{font-size:1.6rem;font-weight:900;color:var(--dbse-blue);font-family:'Noto Serif',serif;letter-spacing:-1px}
+.header-text{}
+.header-text .org-name{font-family:'Noto Serif',serif;font-size:1.25rem;font-weight:700;letter-spacing:0.01em;line-height:1.2}
+.header-text .org-hindi{font-size:0.9rem;opacity:0.85;margin-top:2px}
+.header-text .org-sub{font-size:0.72rem;opacity:0.7;margin-top:3px;letter-spacing:0.04em;text-transform:uppercase}
+
+.header-nav{background:rgba(0,0,0,0.2);display:flex;align-items:center;gap:0;overflow-x:auto}
+.nav-item{padding:0.6rem 1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.8);white-space:nowrap;cursor:pointer;border-right:1px solid rgba(255,255,255,0.1);transition:background 0.15s}
+.nav-item:hover,.nav-item.active{background:rgba(255,255,255,0.15);color:#fff}
+.nav-item.active{border-bottom:2px solid var(--dbse-gold)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:#fff;border-bottom:1px solid var(--dbse-border);padding:0.6rem 1.5rem;font-size:0.75rem;color:var(--text-soft)}
+.breadcrumb a{color:var(--dbse-blue);text-decoration:none}
+.breadcrumb span{margin:0 5px;color:#ccc}
+
+/* ── PAGE TITLE BAND ── */
+.page-band{background:var(--dbse-blue-light);border-bottom:2px solid var(--dbse-border);padding:1rem 1.5rem}
+.page-band h1{font-family:'Noto Serif',serif;font-size:1.3rem;font-weight:700;color:var(--dbse-blue)}
+.page-band p{font-size:0.82rem;color:var(--text-mid);margin-top:4px}
+
+/* ── LAYOUT ── */
+.container{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+
+/* ── NOTICE BOX ── */
+.notice-box{background:#fffbe6;border:1px solid #e8d080;border-left:4px solid var(--dbse-gold);border-radius:4px;padding:0.9rem 1.1rem;margin-bottom:1.5rem;font-size:0.82rem;color:#6b5800;line-height:1.5}
+.notice-box strong{color:#5a4600}
+
+/* ── SEARCH CARD ── */
+.search-card{background:#fff;border-radius:8px;border:1px solid var(--dbse-border);box-shadow:0 2px 12px rgba(0,53,128,0.07);overflow:hidden;margin-bottom:1.5rem}
+.card-header{background:var(--dbse-blue);color:#fff;padding:0.85rem 1.2rem;font-size:0.9rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-header .ch-icon{font-size:1.1rem}
+.card-body{padding:1.4rem 1.2rem}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.35rem}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.75rem;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.06em}
+.form-group input,.form-group select{padding:0.65rem 0.85rem;border:1px solid var(--dbse-border);border-radius:5px;font-size:0.9rem;font-family:'Noto Sans',sans-serif;color:var(--text-main);outline:none;background:#fff;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--dbse-blue);box-shadow:0 0 0 3px rgba(0,53,128,0.08)}
+.form-group input::placeholder{color:#adb5c8}
+
+.search-actions{display:flex;gap:0.8rem;margin-top:1.2rem;flex-wrap:wrap}
+.btn-primary{padding:0.7rem 1.8rem;background:var(--dbse-blue);color:#fff;border:none;border-radius:5px;font-size:0.88rem;font-weight:600;font-family:'Noto Sans',sans-serif;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:7px}
+.btn-primary:hover{background:var(--dbse-blue-mid)}
+.btn-reset{padding:0.7rem 1.2rem;background:#fff;color:var(--text-mid);border:1px solid var(--dbse-border);border-radius:5px;font-size:0.88rem;font-family:'Noto Sans',sans-serif;cursor:pointer;transition:all 0.2s}
+.btn-reset:hover{border-color:var(--dbse-blue);color:var(--dbse-blue)}
+
+.helper-text{font-size:0.75rem;color:var(--text-soft);margin-top:0.9rem;padding-top:0.9rem;border-top:1px dashed var(--dbse-border)}
+.helper-text a{color:var(--dbse-blue);cursor:pointer;text-decoration:none}
+.helper-text a:hover{text-decoration:underline}
+
+/* ── STATUS MESSAGES ── */
+.msg-loading{display:flex;align-items:center;gap:10px;padding:1.2rem;background:#fff;border-radius:8px;border:1px solid var(--dbse-border);color:var(--text-soft)}
+.spinner{width:20px;height:20px;border:2px solid var(--dbse-border);border-top-color:var(--dbse-blue);border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.msg-error{background:#fff8f8;border:1px solid #e8b0b0;border-left:4px solid var(--dbse-red);border-radius:6px;padding:1rem 1.2rem;color:var(--dbse-red);font-size:0.85rem}
+.msg-error strong{display:block;margin-bottom:3px}
+
+/* ── RESULT SHEET ── */
+.result-sheet{background:#fff;border-radius:8px;border:1px solid var(--dbse-border);box-shadow:0 2px 16px rgba(0,53,128,0.1);overflow:hidden;animation:slideIn 0.4s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* sheet header */
+.sheet-header{background:var(--dbse-blue);color:#fff;padding:1.2rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.sheet-header-left .sh-board{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.75}
+.sheet-header-left .sh-title{font-family:'Noto Serif',serif;font-size:1.2rem;font-weight:700;margin-top:3px}
+.sheet-header-left .sh-sub{font-size:0.78rem;opacity:0.8;margin-top:4px}
+.result-badge{width:76px;height:76px;border-radius:50%;border:3px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;animation:stamp 0.5s 0.25s cubic-bezier(0.175,0.885,0.32,1.275) both}
+@keyframes stamp{from{opacity:0;transform:scale(0.3) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.result-badge.pass{border-color:#5eda94}
+.result-badge.fail{border-color:#f47878}
+.rb-status{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1}
+.rb-icon{font-size:1.3rem;margin-top:3px}
+.rb-pct{font-family:'Noto Serif',serif;font-size:0.85rem;font-weight:700;margin-top:2px}
+
+/* student info */
+.student-info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:2px solid var(--dbse-border)}
+.si-item{padding:0.9rem 1.2rem;border-right:1px solid var(--dbse-border);border-bottom:1px solid var(--dbse-border)}
+.si-item:last-child{border-right:none}
+.si-item.wide{grid-column:1/-1}
+.si-item.wide2{grid-column:span 2}
+.si-label{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-soft);margin-bottom:3px}
+.si-value{font-size:0.9rem;font-weight:600;color:var(--text-main)}
+
+/* marks table */
+.marks-section{padding:0 0 1rem}
+.marks-title{padding:0.75rem 1.2rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);background:var(--dbse-gray);border-bottom:1px solid var(--dbse-border)}
+.marks-table{width:100%;border-collapse:collapse}
+.marks-table th{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-soft);padding:0.6rem 1.1rem;text-align:left;background:var(--dbse-gray);border-bottom:1px solid var(--dbse-border)}
+.marks-table th:not(:first-child){text-align:center}
+.marks-table td{padding:0.7rem 1.1rem;font-size:0.87rem;border-bottom:1px solid var(--dbse-border)}
+.marks-table td:not(:first-child){text-align:center;font-weight:600}
+.marks-table tr:last-child td{border-bottom:none}
+.marks-table tbody tr:nth-child(even){background:#fafbfd}
+.marks-table tbody tr:hover{background:#f0f5ff}
+.sub-name{font-weight:500;color:var(--text-main)}
+.sub-code{display:block;font-size:0.7rem;color:var(--text-soft);margin-top:1px}
+.grade-pill{display:inline-block;padding:2px 10px;border-radius:3px;font-size:0.75rem;font-weight:700}
+.gA{background:#d4f0df;color:#1a5c30}
+.gB{background:#d4e4f8;color:#1a3a6b}
+.gC{background:#fff3cc;color:#7a5400}
+.gD{background:#ffe8cc;color:#7a3a00}
+.gF{background:#fce4e4;color:#8b1a1a}
+.pass-mark{color:var(--dbse-green);font-size:0.7rem;font-weight:600}
+.fail-mark{color:var(--dbse-red);font-size:0.7rem;font-weight:600}
+
+/* totals row */
+.totals-row{background:var(--dbse-blue-light)!important;border-top:2px solid var(--dbse-blue)!important}
+.totals-row td{font-weight:700!important;color:var(--dbse-blue)!important;border-bottom:none!important}
+
+/* sheet footer */
+.sheet-footer{background:var(--dbse-gray);border-top:2px solid var(--dbse-border);padding:1.1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem}
+.sf-result{display:flex;align-items:center;gap:0.7rem}
+.sf-result-badge{padding:0.4rem 1.1rem;border-radius:4px;font-size:0.85rem;font-weight:700;letter-spacing:0.05em}
+.sf-result-badge.pass{background:var(--dbse-green);color:#fff}
+.sf-result-badge.fail{background:var(--dbse-red);color:#fff}
+.sf-result-badge.distinction{background:var(--dbse-blue);color:#fff}
+.sf-right{text-align:right;font-size:0.75rem;color:var(--text-soft);line-height:1.5}
+.sf-right strong{color:var(--text-main)}
+
+.print-bar{padding:0.9rem 1.2rem;border-top:1px solid var(--dbse-border);display:flex;gap:0.7rem;flex-wrap:wrap}
+.btn-print{padding:0.55rem 1.2rem;background:#fff;border:1px solid var(--dbse-border);border-radius:5px;font-size:0.8rem;color:var(--text-mid);cursor:pointer;font-family:'Noto Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.btn-print:hover{border-color:var(--dbse-blue);color:var(--dbse-blue)}
+.provisional{font-size:0.72rem;color:var(--text-soft);padding:0 1.2rem 0.8rem;font-style:italic}
+
+@media(max-width:600px){
+  .student-info{grid-template-columns:1fr 1fr}
+  .si-item.wide{grid-column:1/-1}
+  .si-item.wide2{grid-column:1/-1}
+  .form-grid{grid-template-columns:1fr}
+  .sheet-header{flex-direction:column}
+  .marks-table th,.marks-table td{padding:0.5rem 0.7rem;font-size:0.8rem}
+  .gov-bar-right{display:none}
+}
+@media print{
+  .gov-bar,.dbse-header,.header-nav,.breadcrumb,.page-band,.search-card,.notice-box,.print-bar,.provisional{display:none!important}
+  body{background:#fff}
+  .result-sheet{box-shadow:none;border:1px solid #ccc}
+  .sheet-footer{background:#f5f5f5}
+}
+
+/* ══ HOME PAGE ══ */
+.hero-banner{background:linear-gradient(135deg,var(--dbse-blue) 0%,#002255 100%);color:#fff;padding:3rem 1.5rem;position:relative;overflow:hidden}
+.hero-banner::after{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(232,160,32,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-banner-inner{max-width:700px;margin:0 auto;text-align:center;position:relative}
+.hero-banner .hero-eyebrow{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.15em;opacity:0.8;margin-bottom:0.8rem}
+.hero-banner h1{font-family:'Noto Serif',serif;font-size:1.9rem;font-weight:700;line-height:1.25;margin-bottom:1rem}
+.hero-banner p{font-size:0.92rem;opacity:0.85;line-height:1.6;max-width:560px;margin:0 auto 1.6rem}
+.hero-cta{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap}
+
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.8rem 0}
+.stat-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1.1rem;text-align:center;box-shadow:0 1px 4px rgba(0,53,128,0.05)}
+.stat-num{font-family:'Noto Serif',serif;font-size:1.5rem;font-weight:700;color:var(--dbse-blue)}
+.stat-lbl{font-size:0.7rem;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.06em;margin-top:3px}
+
+.section-heading{display:flex;align-items:center;gap:8px;font-family:'Noto Serif',serif;font-size:1.1rem;font-weight:700;color:var(--dbse-blue);margin:1.8rem 0 1rem;padding-bottom:0.6rem;border-bottom:2px solid var(--dbse-border)}
+
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem}
+.service-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1.2rem;cursor:pointer;transition:all 0.2s;box-shadow:0 1px 4px rgba(0,53,128,0.04)}
+.service-card:hover{border-color:var(--dbse-blue);box-shadow:0 4px 16px rgba(0,53,128,0.12);transform:translateY(-2px)}
+.sc-icon{font-size:1.7rem;margin-bottom:0.6rem}
+.sc-title{font-size:0.88rem;font-weight:700;color:var(--text-main);margin-bottom:0.4rem}
+.sc-desc{font-size:0.75rem;color:var(--text-soft);line-height:1.5}
+
+.updates-list{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;overflow:hidden}
+.update-row{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 1.1rem;border-bottom:1px solid var(--dbse-border);font-size:0.83rem}
+.update-row:last-child{border-bottom:none}
+.update-tag{flex-shrink:0;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--dbse-blue-light);color:var(--dbse-blue);text-transform:uppercase;letter-spacing:0.04em}
+.update-tag.new{background:var(--dbse-green);color:#fff}
+.update-text{flex:1;color:var(--text-mid)}
+.update-date{flex-shrink:0;font-size:0.72rem;color:var(--text-soft)}
+
+/* ══ CIRCULARS PAGE ══ */
+.filter-bar{display:flex;gap:0.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.filter-chip{padding:0.4rem 1rem;border:1px solid var(--dbse-border);border-radius:999px;background:#fff;font-size:0.78rem;color:var(--text-mid);cursor:pointer;font-family:'Noto Sans',sans-serif;transition:all 0.2s}
+.filter-chip.active,.filter-chip:hover{background:var(--dbse-blue);color:#fff;border-color:var(--dbse-blue)}
+
+.circular-list{display:flex;flex-direction:column;gap:0.9rem}
+.circular-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1.1rem;display:flex;align-items:flex-start;gap:1rem;box-shadow:0 1px 4px rgba(0,53,128,0.04)}
+.circ-icon{font-size:1.5rem;flex-shrink:0;width:42px;height:42px;background:var(--dbse-blue-light);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.circ-body{flex:1}
+.circ-title{font-size:0.9rem;font-weight:700;color:var(--text-main);margin-bottom:0.35rem}
+.circ-desc{font-size:0.8rem;color:var(--text-soft);line-height:1.5;margin-bottom:0.5rem}
+.circ-meta{font-size:0.72rem;color:var(--text-soft)}
+.circ-tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:0.68rem;font-weight:700;margin-right:6px}
+.circ-tag.results{background:var(--dbse-green-light);color:var(--dbse-green)}
+.circ-tag.exam{background:#fde9e7;color:var(--dbse-red)}
+.circ-tag.admission{background:#e6f0ff;color:var(--dbse-blue)}
+.circ-tag.general{background:#fff3cc;color:#7a5400}
+.circ-download{flex-shrink:0;padding:0.5rem 1rem;background:#fff;border:1px solid var(--dbse-blue);color:var(--dbse-blue);border-radius:5px;font-size:0.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Noto Sans',sans-serif;transition:all 0.2s}
+.circ-download:hover{background:var(--dbse-blue);color:#fff}
+
+/* ══ SCHOOLS PAGE ══ */
+.school-list{display:flex;flex-direction:column;gap:0.8rem}
+.school-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1rem 1.2rem;box-shadow:0 1px 4px rgba(0,53,128,0.04)}
+.school-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:0.4rem}
+.school-name{font-size:0.9rem;font-weight:700;color:var(--dbse-blue)}
+.school-code{flex-shrink:0;font-size:0.7rem;color:var(--text-soft);background:var(--dbse-gray);padding:2px 8px;border-radius:3px}
+.school-meta{font-size:0.78rem;color:var(--text-soft)}
+
+/* ══ ADMIT CARD / INFO CARDS ══ */
+.info-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1.2rem 1.4rem}
+.bullet-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.bullet-list li{font-size:0.85rem;color:var(--text-mid);line-height:1.55;padding-left:1.3rem;position:relative}
+.bullet-list li::before{content:'▸';position:absolute;left:0;color:var(--dbse-blue);font-weight:700}
+
+/* ══ CONTACT PAGE ══ */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.contact-card{background:#fff;border:1px solid var(--dbse-border);border-radius:8px;padding:1.3rem;text-align:center;box-shadow:0 1px 4px rgba(0,53,128,0.04)}
+.cc-icon{font-size:1.6rem;margin-bottom:0.6rem}
+.cc-title{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-soft);margin-bottom:0.4rem}
+.cc-detail{font-size:0.95rem;font-weight:700;color:var(--dbse-blue)}
+.cc-sub{font-size:0.75rem;color:var(--text-soft);margin-top:0.3rem}
+
+@media(max-width:700px){
+  .stat-strip,.service-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .hero-banner h1{font-size:1.5rem}
+  .circular-card{flex-direction:column}
+  .circ-download{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ PORTAL ══ -->
+
+<!-- Government top bar -->
+<div class="gov-bar">
+  <div class="gov-bar-left">
+    <div class="ashoka">🏛️</div>
+    <div class="gov-text">
+      <strong>Government of NCT of Delhi</strong>
+      Directorate of Board of Secondary Education (DBSE)
+    </div>
+  </div>
+  <div class="gov-bar-right">
+    Official Website | dbse.gov.in<br>
+    <span id="headerClock">—</span>
+  </div>
+</div>
+
+<!-- DBSE Header -->
+<div class="dbse-header">
+  <div class="header-main">
+    <div class="header-logo">
+      <div class="header-logo-fallback">DBSE</div>
+    </div>
+    <div class="header-text">
+      <div class="org-name">Directorate of Board of Secondary Education</div>
+      <div class="org-hindi">माध्यमिक शिक्षा बोर्ड निदेशालय, दिल्ली</div>
+      <div class="org-sub">Government of NCT of Delhi · CMSHRI Schools</div>
+    </div>
+  </div>
+  <div class="header-nav">
+    <div class="nav-item" data-page="home" onclick="showPage('home')">Home</div>
+    <div class="nav-item active" data-page="results" onclick="showPage('results')">Results</div>
+    <div class="nav-item" data-page="admit" onclick="showPage('admit')">Admit Card</div>
+    <div class="nav-item" data-page="schools" onclick="showPage('schools')">Schools</div>
+    <div class="nav-item" data-page="circulars" onclick="showPage('circulars')">Circulars</div>
+    <div class="nav-item" data-page="contact" onclick="showPage('contact')">Contact</div>
+  </div>
+</div>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div class="page-section" id="page-home" style="display:none">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a></div>
+
+  <div class="hero-banner">
+    <div class="hero-banner-inner">
+      <div class="hero-eyebrow">Government of NCT of Delhi</div>
+      <h1>Directorate of Board of<br>Secondary Education</h1>
+      <p>Administering CMSHRI Government Schools across Delhi. Empowering students through transparent, accessible academic services.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('results')">🔎 Check Class XII Result</button>
+        <button class="btn-reset" onclick="showPage('circulars')" style="background:transparent;border-color:rgba(255,255,255,0.4);color:#fff">📋 Latest Circulars</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stat-strip">
+      <div class="stat-card"><div class="stat-num">312</div><div class="stat-lbl">CMSHRI Schools</div></div>
+      <div class="stat-card"><div class="stat-num">1.18L</div><div class="stat-lbl">Class XII Candidates</div></div>
+      <div class="stat-card"><div class="stat-num">94.6%</div><div class="stat-lbl">Pass Percentage</div></div>
+      <div class="stat-card"><div class="stat-num">11</div><div class="stat-lbl">Districts Covered</div></div>
+    </div>
+
+    <div class="section-heading"><span>⚡</span> Quick Services</div>
+    <div class="service-grid">
+      <div class="service-card" onclick="showPage('results')">
+        <div class="sc-icon">📄</div>
+        <div class="sc-title">Class XII Result 2025–26</div>
+        <div class="sc-desc">Check and download your provisional marksheet using your roll number.</div>
+      </div>
+      <div class="service-card" onclick="showPage('admit')">
+        <div class="sc-icon">🪪</div>
+        <div class="sc-title">Admit Card</div>
+        <div class="sc-desc">Download admit cards for upcoming board examinations.</div>
+      </div>
+      <div class="service-card" onclick="showPage('schools')">
+        <div class="sc-icon">🏫</div>
+        <div class="sc-title">Find a School</div>
+        <div class="sc-desc">Locate CMSHRI government schools by sector and district.</div>
+      </div>
+      <div class="service-card" onclick="showPage('circulars')">
+        <div class="sc-icon">📋</div>
+        <div class="sc-title">Circulars & Notices</div>
+        <div class="sc-desc">Official notifications, datesheets, and academic calendar updates.</div>
+      </div>
+    </div>
+
+    <div class="section-heading"><span>📰</span> Latest Updates</div>
+    <div class="updates-list">
+      <div class="update-row">
+        <span class="update-tag new">NEW</span>
+        <span class="update-text">Class XII Annual Examination 2025–26 results declared. Portal open 11:00 AM – 12:00 AM daily.</span>
+        <span class="update-date">28 Jun 2026</span>
+      </div>
+      <div class="update-row">
+        <span class="update-tag">CIRCULAR</span>
+        <span class="update-text">Guidelines for re-evaluation and verification of marks issued for Class X & XII.</span>
+        <span class="update-date">20 Jun 2026</span>
+      </div>
+      <div class="update-row">
+        <span class="update-tag">NOTICE</span>
+        <span class="update-text">Compartment examination registration window opens 1 July 2026.</span>
+        <span class="update-date">15 Jun 2026</span>
+      </div>
+      <div class="update-row">
+        <span class="update-tag">CIRCULAR</span>
+        <span class="update-text">Schedule released for Class XI to XII promotion and admission process 2026–27.</span>
+        <span class="update-date">10 Jun 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ RESULTS PAGE ══════════════════ -->
+<div class="page-section" id="page-results">
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a onclick="showPage('home')">Home</a><span>›</span> Results
+</div>
+
+<!-- Page title -->
+<div class="page-band">
+  <h1>Class XII Annual Examination Result 2025–26</h1>
+  <p>CMSHRI Government Schools, Delhi · Declared by Directorate of Board of Secondary Education (DBSE)</p>
+</div>
+
+<div class="container">
+
+  <div class="notice-box">
+    <strong>📢 Important Notice:</strong> Results have been declared for Class XII Annual Examination 2025–26. Students can check their results using their Roll Number and Date of Birth. Results are available only between <strong>11:00 AM – 12:00 AM (Midnight)</strong>. For re-evaluation or any discrepancy, apply within 30 days through your school.
+  </div>
+
+  <!-- Search Card -->
+  <div class="search-card">
+    <div class="card-header"><span class="ch-icon">🔍</span> Search Result by Roll Number</div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Roll Number *</label>
+          <input type="text" id="rollInput" placeholder="Enter your roll number (e.g. DBSE-XII-2026-0042)" maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="dobInput" />
+        </div>
+        <div class="form-group">
+          <label>Stream</label>
+          <select id="streamInput">
+            <option value="">-- Select Stream --</option>
+            <option value="science">Science (PCM / PCB)</option>
+            <option value="commerce">Commerce</option>
+            <option value="arts">Humanities / Arts</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-actions">
+        <button class="btn-primary" onclick="searchResult()">🔎 Get Result</button>
+        <button class="btn-reset" onclick="resetForm()">↺ Reset</button>
+      </div>
+      <div class="helper-text">
+        * Roll number is printed on your Admit Card. For forgotten roll numbers, contact your school office.<br>
+        Demo rolls: <a onclick="quickDemo('sneha')">DBSE-XII-2026-0042</a> · <a onclick="quickDemo('pass')">DBSE-XII-2026-1187</a> · <a onclick="quickDemo('fail')">DBSE-XII-2026-0819</a> · <a onclick="quickDemo('dist')">DBSE-XII-2026-2204</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultArea"></div>
+
+</div>
+</div><!-- /page-results -->
+
+<!-- ══════════════════ ADMIT CARD PAGE ══════════════════ -->
+<div class="page-section" id="page-admit" style="display:none">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span> Admit Card</div>
+  <div class="page-band"><h1>Admit Card Download</h1><p>Class X & XII Board Examinations — CMSHRI Schools, Delhi</p></div>
+  <div class="container">
+    <div class="notice-box"><strong>📢 Note:</strong> Admit cards for the Class XII Annual Examination 2025–26 have already been issued. This service is now active for the upcoming Compartment Examination 2026.</div>
+
+    <div class="search-card">
+      <div class="card-header"><span class="ch-icon">🪪</span> Download Compartment Exam Admit Card</div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Roll Number *</label><input type="text" placeholder="Enter roll number" /></div>
+          <div class="form-group"><label>Date of Birth *</label><input type="date" /></div>
+        </div>
+        <div class="search-actions">
+          <button class="btn-primary" onclick="alert('Compartment exam admit cards will be issued from 15 July 2026.')">⬇ Download Admit Card</button>
+        </div>
+        <div class="helper-text">Admit cards will be available for download from <strong>15 July 2026</strong>, 10:00 AM onwards.</div>
+      </div>
+    </div>
+
+    <div class="section-heading"><span>📌</span> Important Instructions</div>
+    <div class="info-card">
+      <ul class="bullet-list">
+        <li>Carry a printed copy of the admit card along with a valid school ID card to the examination centre.</li>
+        <li>Report to the centre at least 30 minutes before the scheduled time.</li>
+        <li>Electronic devices, including mobile phones and smartwatches, are strictly prohibited inside the examination hall.</li>
+        <li>In case of any discrepancy in name, photograph, or subject details, contact your school immediately.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCHOOLS PAGE ══════════════════ -->
+<div class="page-section" id="page-schools" style="display:none">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span> Schools</div>
+  <div class="page-band"><h1>CMSHRI Government Schools</h1><p>Directory of affiliated schools across Delhi districts</p></div>
+  <div class="container">
+    <div class="form-grid" style="margin-bottom:1.5rem">
+      <div class="form-group"><label>Search by District</label><select><option>All Districts</option><option>South West Delhi</option><option>West Delhi</option><option>South Delhi</option><option>North Delhi</option></select></div>
+      <div class="form-group"><label>Search by School Name</label><input type="text" placeholder="e.g. Sector-06, Dwarka" /></div>
+    </div>
+
+    <div class="school-list">
+      <div class="school-card">
+        <div class="school-card-head">
+          <div class="school-name">CMSHRI Govt. Co-Ed. Sr. Sec. School, Sector-06, Dwarka</div>
+          <span class="school-code">Code: 1923401</span>
+        </div>
+        <div class="school-meta">📍 South West Delhi &nbsp;|&nbsp; 🎓 Streams: Science, Commerce &nbsp;|&nbsp; 👥 Co-Educational</div>
+      </div>
+      <div class="school-card">
+        <div class="school-card-head">
+          <div class="school-name">CMSHRI Govt. Boys Sr. Sec. School, Sector-10, Dwarka</div>
+          <span class="school-code">Code: 1923502</span>
+        </div>
+        <div class="school-meta">📍 South West Delhi &nbsp;|&nbsp; 🎓 Streams: Commerce, Humanities &nbsp;|&nbsp; 👥 Boys</div>
+      </div>
+      <div class="school-card">
+        <div class="school-card-head">
+          <div class="school-name">CMSHRI Govt. Girls Sr. Sec. School, Sector-14, Dwarka</div>
+          <span class="school-code">Code: 1923601</span>
+        </div>
+        <div class="school-meta">📍 South West Delhi &nbsp;|&nbsp; 🎓 Streams: Humanities, Commerce &nbsp;|&nbsp; 👥 Girls</div>
+      </div>
+      <div class="school-card">
+        <div class="school-card-head">
+          <div class="school-name">CMSHRI Govt. Sr. Sec. School, Janakpuri</div>
+          <span class="school-code">Code: 1918230</span>
+        </div>
+        <div class="school-meta">📍 West Delhi &nbsp;|&nbsp; 🎓 Streams: Science, Commerce, Humanities &nbsp;|&nbsp; 👥 Co-Educational</div>
+      </div>
+      <div class="school-card">
+        <div class="school-card-head">
+          <div class="school-name">CMSHRI Govt. Sr. Sec. School, Vasant Kunj</div>
+          <span class="school-code">Code: 1916410</span>
+        </div>
+        <div class="school-meta">📍 South Delhi &nbsp;|&nbsp; 🎓 Streams: Science, Commerce &nbsp;|&nbsp; 👥 Co-Educational</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CIRCULARS PAGE ══════════════════ -->
+<div class="page-section" id="page-circulars" style="display:none">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span> Circulars</div>
+  <div class="page-band"><h1>Circulars & Official Notices</h1><p>Academic year 2025–26 · Directorate of Board of Secondary Education</p></div>
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-chip active">All</button>
+      <button class="filter-chip">Examination</button>
+      <button class="filter-chip">Admission</button>
+      <button class="filter-chip">Results</button>
+      <button class="filter-chip">General</button>
+    </div>
+
+    <div class="circular-list">
+      <div class="circular-card">
+        <div class="circ-icon">📄</div>
+        <div class="circ-body">
+          <div class="circ-title">Declaration of Class XII Annual Examination Results 2025–26</div>
+          <div class="circ-desc">Results for all CMSHRI schools have been declared. Portal accessible 11:00 AM – 12:00 AM. Students must verify their DOB carefully before checking results.</div>
+          <div class="circ-meta"><span class="circ-tag results">Results</span> 28 June 2026 &nbsp;|&nbsp; Circular No. DBSE/RES/2026/118</div>
+        </div>
+        <button class="circ-download" onclick="showPage('results')">View →</button>
+      </div>
+
+      <div class="circular-card">
+        <div class="circ-icon">📝</div>
+        <div class="circ-body">
+          <div class="circ-title">Guidelines for Re-evaluation and Verification of Marks</div>
+          <div class="circ-desc">Students seeking re-evaluation of their Class X or XII answer scripts must submit an application through their school principal within 30 days of result declaration, along with the prescribed fee.</div>
+          <div class="circ-meta"><span class="circ-tag exam">Examination</span> 20 June 2026 &nbsp;|&nbsp; Circular No. DBSE/EXM/2026/104</div>
+        </div>
+        <button class="circ-download" onclick="alert('Sample circular — full PDF would be hosted on the official portal.')">Download ⬇</button>
+      </div>
+
+      <div class="circular-card">
+        <div class="circ-icon">📅</div>
+        <div class="circ-body">
+          <div class="circ-title">Compartment Examination 2026 — Registration Schedule</div>
+          <div class="circ-desc">Online registration for the Compartment Examination opens 1 July 2026 and closes 10 July 2026. Eligible students must register through their respective schools.</div>
+          <div class="circ-meta"><span class="circ-tag exam">Examination</span> 15 June 2026 &nbsp;|&nbsp; Circular No. DBSE/EXM/2026/099</div>
+        </div>
+        <button class="circ-download" onclick="alert('Sample circular — full PDF would be hosted on the official portal.')">Download ⬇</button>
+      </div>
+
+      <div class="circular-card">
+        <div class="circ-icon">🎓</div>
+        <div class="circ-body">
+          <div class="circ-title">Class XI Admission Schedule for Academic Year 2026–27</div>
+          <div class="circ-desc">Admission to Class XI across all CMSHRI schools will commence from 5 July 2026. Stream allocation will be based on Class X performance and seat availability.</div>
+          <div class="circ-meta"><span class="circ-tag admission">Admission</span> 10 June 2026 &nbsp;|&nbsp; Circular No. DBSE/ADM/2026/087</div>
+        </div>
+        <button class="circ-download" onclick="alert('Sample circular — full PDF would be hosted on the official portal.')">Download ⬇</button>
+      </div>
+
+      <div class="circular-card">
+        <div class="circ-icon">📋</div>
+        <div class="circ-body">
+          <div class="circ-title">Revised Academic Calendar 2026–27</div>
+          <div class="circ-desc">The Directorate has released the revised academic calendar covering term dates, examination windows, and holiday schedules for all CMSHRI schools.</div>
+          <div class="circ-meta"><span class="circ-tag general">General</span> 2 June 2026 &nbsp;|&nbsp; Circular No. DBSE/GEN/2026/075</div>
+        </div>
+        <button class="circ-download" onclick="alert('Sample circular — full PDF would be hosted on the official portal.')">Download ⬇</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div class="page-section" id="page-contact" style="display:none">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span> Contact</div>
+  <div class="page-band"><h1>Contact Us</h1><p>Get in touch with the Directorate of Board of Secondary Education</p></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="cc-icon">📞</div>
+        <div class="cc-title">Helpline</div>
+        <div class="cc-detail">011-2357-XXXX</div>
+        <div class="cc-sub">10:00 AM – 5:00 PM (Working Days)</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">✉️</div>
+        <div class="cc-title">Email</div>
+        <div class="cc-detail">results@dbse.gov.in</div>
+        <div class="cc-sub">For result-related queries</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">🏛️</div>
+        <div class="cc-title">Head Office</div>
+        <div class="cc-detail">Old Secretariat, Delhi-110054</div>
+        <div class="cc-sub">Directorate of Education Building</div>
+      </div>
+    </div>
+
+    <div class="search-card" style="margin-top:1.5rem">
+      <div class="card-header"><span class="ch-icon">✉️</span> Send Us a Query</div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name" /></div>
+          <div class="form-group"><label>Roll Number (if applicable)</label><input type="text" placeholder="DBSE-XII-2026-XXXX" /></div>
+          <div class="form-group full"><label>Subject</label><input type="text" placeholder="e.g. Marksheet discrepancy" /></div>
+          <div class="form-group full"><label>Message</label><input type="text" placeholder="Describe your query" /></div>
+        </div>
+        <div class="search-actions">
+          <button class="btn-primary" onclick="alert('Thank you. Your query has been recorded — this is a demo form.')">📨 Submit Query</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#fff;border-top:3px solid var(--dbse-blue);padding:1.2rem 1.5rem;text-align:center;font-size:0.75rem;color:var(--text-soft)">
+  © 2026 Directorate of Board of Secondary Education (DBSE), Government of NCT of Delhi · All rights reserved<br>
+  For queries: results@dbse.gov.in · Helpline: 011-2357-XXXX (10AM–5PM on working days)
+</footer>
+
+<script>
+// ══ PAGE NAVIGATION ══
+function showPage(page){
+  document.querySelectorAll('.page-section').forEach(el=>el.style.display='none');
+  const target=document.getElementById('page-'+page);
+  if(target) target.style.display='block';
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.classList.toggle('active', el.dataset.page===page);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ HEADER CLOCK (display only, no gating) ══
+function updateClock(){
+  const now=new Date();
+  document.getElementById('headerClock').textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// ══ STUDENT DATABASE ══
+const STUDENTS = {
+  // ── SNEHA KUMARI – the real student ──
+  'DBSE-XII-2026-0042': {
+    roll    : 'DBSE-XII-2026-0042',
+    name    : 'Sneha Kumari',
+    dob     : '2008-02-28',
+    dobDisp : '28 February 2008',
+    gender  : 'Female',
+    father  : 'Pappu Kumar Nirala',
+    mother  : 'Pramila Kumari',
+    school  : 'CMSHRI Govt. Co-Ed. Sr. Sec. School, Sector-06, Dwarka',
+    schoolCode:'1923401',
+    stream  : 'Science (PCM)',
+    centre  : 'CMSHRI School, Sector-06, Dwarka',
+    subjects:[
+      {name:'Physics',          code:'041',theory:68,practical:30,maxT:70,maxP:30,passMark:23,grade:'A1'},
+      {name:'Chemistry',        code:'043',theory:66,practical:29,maxT:70,maxP:30,passMark:23,grade:'A1'},
+      {name:'Mathematics',      code:'041',theory:77,practical:19,maxT:80,maxP:20,passMark:26,grade:'A1'},
+      {name:'English Core',     code:'301',theory:78,practical:0, maxT:80,maxP:20,passMark:26,grade:'A1'},
+      {name:'Computer Science', code:'083',theory:64,practical:29,maxT:70,maxP:30,passMark:23,grade:'A1'},
+    ],
+    status:'PASS'
+  },
+  // ── OTHER STUDENTS (sample) ──
+  'DBSE-XII-2026-1187': {
+    roll    : 'DBSE-XII-2026-1187',
+    name    : 'Rahul Sharma',
+    dob     : '2007-11-14',
+    dobDisp : '14 November 2007',
+    gender  : 'Male',
+    father  : 'Suresh Sharma',
+    mother  : 'Anita Sharma',
+    school  : 'CMSHRI Govt. Boys Sr. Sec. School, Sector-10, Dwarka',
+    schoolCode:'1923502',
+    stream  : 'Commerce',
+    centre  : 'CMSHRI School, Sector-10, Dwarka',
+    subjects:[
+      {name:'Accountancy',      code:'055',theory:58,practical:0,maxT:80,maxP:20,passMark:26,grade:'B2'},
+      {name:'Business Studies', code:'054',theory:62,practical:0,maxT:80,maxP:20,passMark:26,grade:'B1'},
+      {name:'Economics',        code:'030',theory:55,practical:0,maxT:80,maxP:20,passMark:26,grade:'B2'},
+      {name:'Mathematics',      code:'041',theory:49,practical:0,maxT:80,maxP:20,passMark:26,grade:'C1'},
+      {name:'English Core',     code:'301',theory:60,practical:0,maxT:80,maxP:20,passMark:26,grade:'B1'},
+    ],
+    status:'PASS'
+  },
+  'DBSE-XII-2026-0819': {
+    roll    : 'DBSE-XII-2026-0819',
+    name    : 'Priya Yadav',
+    dob     : '2008-03-05',
+    dobDisp : '05 March 2008',
+    gender  : 'Female',
+    father  : 'Ramesh Yadav',
+    mother  : 'Sunita Yadav',
+    school  : 'CMSHRI Govt. Girls Sr. Sec. School, Sector-14, Dwarka',
+    schoolCode:'1923601',
+    stream  : 'Humanities',
+    centre  : 'CMSHRI School, Sector-14, Dwarka',
+    subjects:[
+      {name:'History',          code:'027',theory:33,practical:0,maxT:80,maxP:20,passMark:26,grade:'C2'},
+      {name:'Political Science',code:'028',theory:25,practical:0,maxT:80,maxP:20,passMark:26,grade:'F'},
+      {name:'Geography',        code:'029',theory:38,practical:0,maxT:80,maxP:20,passMark:26,grade:'C1'},
+      {name:'Hindi Core',       code:'302',theory:47,practical:0,maxT:80,maxP:20,passMark:26,grade:'C1'},
+      {name:'English Core',     code:'301',theory:32,practical:0,maxT:80,maxP:20,passMark:26,grade:'C2'},
+    ],
+    status:'COMPARTMENT'
+  },
+  'DBSE-XII-2026-2204': {
+    roll    : 'DBSE-XII-2026-2204',
+    name    : 'Aryan Mehta',
+    dob     : '2007-07-20',
+    dobDisp : '20 July 2007',
+    gender  : 'Male',
+    father  : 'Vinod Mehta',
+    mother  : 'Kavita Mehta',
+    school  : 'CMSHRI Govt. Co-Ed. Sr. Sec. School, Sector-06, Dwarka',
+    schoolCode:'1923401',
+    stream  : 'Science (PCM)',
+    centre  : 'CMSHRI School, Sector-06, Dwarka',
+    subjects:[
+      {name:'Physics',          code:'041',theory:68,practical:29,maxT:70,maxP:30,passMark:23,grade:'A1'},
+      {name:'Chemistry',        code:'043',theory:63,practical:28,maxT:70,maxP:30,passMark:23,grade:'A1'},
+      {name:'Mathematics',      code:'041',theory:76,practical:0, maxT:80,maxP:20,passMark:26,grade:'A1'},
+      {name:'English Core',     code:'301',theory:72,practical:0, maxT:80,maxP:20,passMark:26,grade:'A1'},
+      {name:'Computer Science', code:'083',theory:71,practical:28,maxT:70,maxP:30,passMark:23,grade:'A1'},
+    ],
+    status:'DISTINCTION'
+  }
+};
+
+function gradeCell(g){
+  const map={A1:'gA',A2:'gA',B1:'gB',B2:'gB',C1:'gC',C2:'gC',D:'gD',F:'gF'};
+  return`<span class="grade-pill ${map[g]||'gC'}">${g}</span>`;
+}
+
+function quickDemo(key){
+  const roll=key==='sneha'?'DBSE-XII-2026-0042':key==='pass'?'DBSE-XII-2026-1187':key==='fail'?'DBSE-XII-2026-0819':'DBSE-XII-2026-2204';
+  document.getElementById('rollInput').value=roll;
+  const s=STUDENTS[roll];
+  if(s) document.getElementById('dobInput').value=s.dob;
+  searchResult();
+}
+
+function resetForm(){
+  document.getElementById('rollInput').value='';
+  document.getElementById('dobInput').value='';
+  document.getElementById('streamInput').value='';
+  document.getElementById('resultArea').innerHTML='';
+}
+
+function searchResult(){
+  const roll=(document.getElementById('rollInput').value||'').trim().toUpperCase();
+  const dob=document.getElementById('dobInput').value;
+  const area=document.getElementById('resultArea');
+  if(!roll){area.innerHTML=`<div class="msg-error"><strong>Roll number required.</strong> Please enter your roll number as printed on your Admit Card.</div>`;return;}
+  area.innerHTML=`<div class="msg-loading"><div class="spinner"></div> Fetching result from DBSE server…</div>`;
+  setTimeout(()=>{
+    // normalise — allow entry with or without dashes
+    const normRoll=roll.includes('-')?roll:'DBSE-XII-2026-'+roll.replace(/\D/g,'');
+    const s=STUDENTS[normRoll]||STUDENTS[roll];
+    if(!s){area.innerHTML=`<div class="msg-error"><strong>Record not found.</strong> No result found for roll number <em>${roll}</em>. Please verify and try again, or contact your school office.</div>`;return;}
+    if(dob && s.dob && dob!==s.dob){area.innerHTML=`<div class="msg-error"><strong>Date of Birth mismatch.</strong> The date of birth entered does not match our records. Please check and retry.</div>`;return;}
+    renderResult(s);
+  },950);
+}
+
+function renderResult(s){
+  const area=document.getElementById('resultArea');
+  const total=s.subjects.reduce((a,b)=>a+b.theory+b.practical,0);
+  const maxTotal=s.subjects.reduce((a,b)=>a+b.maxT+b.maxP,0);
+  const pct=((total/maxTotal)*100).toFixed(1);
+  const isPassed=s.status!=='COMPARTMENT'&&s.status!=='FAIL';
+  const isDist=s.status==='DISTINCTION';
+  const isComp=s.status==='COMPARTMENT';
+
+  const badgeClass=isPassed?(isDist?'distinction':'pass'):'fail';
+  const badgeText=isDist?'DISTINCTION':isPassed?'PASS':isComp?'COMPARTMENT':'FAIL';
+
+  const rows=s.subjects.map(sub=>{
+    const obt=sub.theory+sub.practical;
+    const maxS=sub.maxT+sub.maxP;
+    const passedSub=obt>=sub.passMark;
+    return`<tr>
+      <td><span class="sub-name">${sub.name}</span><span class="sub-code">Code: ${sub.code}</span></td>
+      <td>${sub.maxT>0?sub.theory:'—'}</td>
+      <td>${sub.maxP>0?sub.practical:'—'}</td>
+      <td><strong>${obt}</strong></td>
+      <td>${maxS}</td>
+      <td>${gradeCell(sub.grade)}</td>
+      <td>${passedSub?'<span class="pass-mark">✓ Pass</span>':'<span class="fail-mark">✗ Fail</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  const totRow=`<tr class="totals-row">
+    <td colspan="3"><strong>Grand Total</strong></td>
+    <td><strong>${total}</strong></td>
+    <td><strong>${maxTotal}</strong></td>
+    <td colspan="2"><strong>${pct}%</strong></td>
+  </tr>`;
+
+  area.innerHTML=`
+  <div class="result-sheet">
+    <div class="sheet-header">
+      <div class="sheet-header-left">
+        <div class="sh-board">Directorate of Board of Secondary Education (DBSE) · CMSHRI Schools</div>
+        <div class="sh-title">Statement of Marks — Class XII Annual Examination 2025–26</div>
+        <div class="sh-sub">Government of NCT of Delhi</div>
+      </div>
+      <div class="result-badge ${badgeClass}">
+        <span class="rb-status">${badgeText}</span>
+        <span class="rb-icon">${isPassed?'✓':'✗'}</span>
+        <span class="rb-pct">${pct}%</span>
+      </div>
+    </div>
+
+    <div class="student-info">
+      <div class="si-item wide2">
+        <div class="si-label">Candidate Name</div>
+        <div class="si-value" style="font-size:1.05rem">${s.name}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Roll Number</div>
+        <div class="si-value">${s.roll}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Date of Birth</div>
+        <div class="si-value">${s.dobDisp}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Gender</div>
+        <div class="si-value">${s.gender}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Stream</div>
+        <div class="si-value">${s.stream}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Father's Name</div>
+        <div class="si-value">${s.father}</div>
+      </div>
+      <div class="si-item">
+        <div class="si-label">Mother's Name</div>
+        <div class="si-value">${s.mother}</div>
+      </div>
+      <div class="si-item wide">
+        <div class="si-label">School Name</div>
+        <div class="si-value">${s.school} &nbsp;<span style="color:var(--text-soft);font-size:0.8rem">(Code: ${s.schoolCode})</span></div>
+      </div>
+    </div>
+
+    <div class="marks-section">
+      <div class="marks-title">Subject-wise Performance</div>
+      <table class="marks-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Theory</th>
+            <th>Practical / IA</th>
+            <th>Marks Obtained</th>
+            <th>Max Marks</th>
+            <th>Grade</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          ${totRow}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sheet-footer">
+      <div class="sf-result">
+        <span class="sf-result-badge ${badgeClass}">${badgeText}</span>
+        ${isDist?'<span class="sf-result-badge distinction" style="background:var(--dbse-gold);color:#fff">★ Top Performer</span>':''}
+      </div>
+      <div class="sf-right">
+        <strong>Result declared on:</strong> June 2026<br>
+        <strong>Percentage:</strong> ${pct}% &nbsp;|&nbsp; <strong>Total:</strong> ${total} / ${maxTotal}<br>
+        Verified · DBSE Official Record
+      </div>
+    </div>
+
+    <div class="print-bar">
+      <button class="btn-print" onclick="window.print()">🖨 Print Marksheet</button>
+      <button class="btn-print" id="downloadBtn" onclick='downloadPDF(${JSON.stringify(s)})'>⬇ Download PDF</button>
+    </div>
+    <div class="provisional">* This is a provisional marksheet. Official marksheets will be distributed through the school. For re-evaluation, apply within 30 days through the school principal.</div>
+  </div>`;
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function downloadPDF(s){
+  const btn=document.getElementById('downloadBtn');
+  const origText=btn.innerHTML;
+  btn.innerHTML='⏳ Generating PDF…';
+  btn.disabled=true;
+
+  setTimeout(()=>{
+    try{
+      const{jsPDF}=window.jspdf;
+      const doc=new jsPDF({unit:'mm',format:'a4'});
+      const pageW=210, margin=15;
+      let y=18;
+
+      const total=s.subjects.reduce((a,b)=>a+b.theory+b.practical,0);
+      const maxTotal=s.subjects.reduce((a,b)=>a+b.maxT+b.maxP,0);
+      const pct=((total/maxTotal)*100).toFixed(1);
+      const isPassed=s.status!=='COMPARTMENT'&&s.status!=='FAIL';
+      const isDist=s.status==='DISTINCTION';
+      const statusText=isDist?'DISTINCTION':isPassed?'PASS':s.status==='COMPARTMENT'?'COMPARTMENT':'FAIL';
+
+      const navy=[0,53,128], green=[26,122,60], red=[192,57,43], gray=[107,122,153], dark=[26,26,46];
+
+      // ── Header band ──
+      doc.setFillColor(...navy);
+      doc.rect(0,0,pageW,32,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(15);
+      doc.text('DIRECTORATE OF BOARD OF SECONDARY EDUCATION',pageW/2,12,{align:'center'});
+      doc.setFontSize(9);
+      doc.setFont('helvetica','normal');
+      doc.text('Government of NCT of Delhi  |  CMSHRI Schools',pageW/2,18,{align:'center'});
+      doc.setFontSize(11);
+      doc.setFont('helvetica','bold');
+      doc.text('STATEMENT OF MARKS — CLASS XII ANNUAL EXAMINATION 2025–26',pageW/2,26,{align:'center'});
+
+      y=40;
+      doc.setTextColor(...dark);
+
+      // ── Result stamp box (top right) ──
+      const stampColor=isPassed?green:red;
+      doc.setDrawColor(...stampColor);
+      doc.setLineWidth(0.8);
+      doc.roundedRect(pageW-50,38,35,18,2,2,'S');
+      doc.setTextColor(...stampColor);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(11);
+      doc.text(statusText,pageW-32.5,46,{align:'center'});
+      doc.setFontSize(9);
+      doc.text(pct+'%',pageW-32.5,52,{align:'center'});
+      doc.setTextColor(...dark);
+
+      // ── Student info table ──
+      const info=[
+        ['Candidate Name', s.name, 'Roll Number', s.roll],
+        ['Date of Birth', s.dobDisp, 'Gender', s.gender],
+        ['Stream', s.stream, "Father's Name", s.father],
+        ["Mother's Name", s.mother, 'School Code', s.schoolCode],
+      ];
+      doc.setFontSize(9);
+      let infoY=38;
+      doc.setFont('helvetica','bold');
+      doc.text('CANDIDATE DETAILS',margin,infoY);
+      infoY+=4;
+      doc.setDrawColor(200,200,200);
+      doc.line(margin,infoY,pageW-55,infoY);
+      infoY+=5;
+
+      info.forEach(row=>{
+        doc.setFont('helvetica','normal');
+        doc.setTextColor(...gray);
+        doc.setFontSize(7.5);
+        doc.text(row[0].toUpperCase(),margin,infoY);
+        doc.text(row[2].toUpperCase(),margin+62,infoY);
+        doc.setTextColor(...dark);
+        doc.setFont('helvetica','bold');
+        doc.setFontSize(9.5);
+        doc.text(String(row[1]),margin,infoY+4.2);
+        doc.text(String(row[3]),margin+62,infoY+4.2);
+        infoY+=10;
+      });
+
+      // School name full width
+      doc.setFont('helvetica','normal');
+      doc.setTextColor(...gray);
+      doc.setFontSize(7.5);
+      doc.text('SCHOOL NAME',margin,infoY);
+      doc.setFont('helvetica','bold');
+      doc.setTextColor(...dark);
+      doc.setFontSize(9.5);
+      doc.text(s.school,margin,infoY+4.2);
+      infoY+=12;
+
+      y=infoY+4;
+
+      // ── Subject marks table ──
+      doc.setFillColor(...navy);
+      doc.rect(margin,y,pageW-2*margin,7,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(8);
+      const colX={sub:margin+2, th:margin+78, pr:margin+98, ob:margin+120, mx:margin+140, gr:margin+158, st:margin+175};
+      doc.text('SUBJECT',colX.sub,y+4.8);
+      doc.text('THEORY',colX.th,y+4.8);
+      doc.text('PRAC/IA',colX.pr,y+4.8);
+      doc.text('OBT.',colX.ob,y+4.8);
+      doc.text('MAX',colX.mx,y+4.8);
+      doc.text('GRADE',colX.gr,y+4.8);
+      doc.text('STATUS',colX.st,y+4.8);
+      y+=7;
+
+      doc.setTextColor(...dark);
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(8.5);
+      s.subjects.forEach((sub,i)=>{
+        const obt=sub.theory+sub.practical;
+        const maxS=sub.maxT+sub.maxP;
+        const passedSub=obt>=sub.passMark;
+        const rowH=7;
+        if(i%2===1){doc.setFillColor(245,247,250);doc.rect(margin,y,pageW-2*margin,rowH,'F');}
+        doc.setTextColor(...dark);
+        doc.text(sub.name,colX.sub,y+4.8);
+        doc.text(sub.maxT>0?String(sub.theory):'—',colX.th,y+4.8);
+        doc.text(sub.maxP>0?String(sub.practical):'—',colX.pr,y+4.8);
+        doc.setFont('helvetica','bold');
+        doc.text(String(obt),colX.ob,y+4.8);
+        doc.setFont('helvetica','normal');
+        doc.text(String(maxS),colX.mx,y+4.8);
+        doc.text(sub.grade,colX.gr,y+4.8);
+        doc.setTextColor(...(passedSub?green:red));
+        doc.text(passedSub?'Pass':'Fail',colX.st,y+4.8);
+        y+=rowH;
+      });
+
+      // total row
+      doc.setFillColor(232,240,251);
+      doc.rect(margin,y,pageW-2*margin,7.5,'F');
+      doc.setDrawColor(...navy);
+      doc.setLineWidth(0.4);
+      doc.line(margin,y,pageW-margin,y);
+      doc.setTextColor(...navy);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(9);
+      doc.text('GRAND TOTAL',colX.sub,y+5.2);
+      doc.text(String(total),colX.ob,y+5.2);
+      doc.text(String(maxTotal),colX.mx,y+5.2);
+      doc.text(pct+'%',colX.gr,y+5.2);
+      y+=14;
+
+      // ── Footer ──
+      doc.setDrawColor(200,200,200);
+      doc.setLineWidth(0.2);
+      doc.line(margin,y,pageW-margin,y);
+      y+=6;
+      doc.setFont('helvetica','italic');
+      doc.setFontSize(8);
+      doc.setTextColor(...gray);
+      doc.text('This is a provisional marksheet generated electronically. Official marksheets will be distributed through the school.',margin,y);
+      y+=4.5;
+      doc.text('For re-evaluation or discrepancy, apply within 30 days through the school principal.',margin,y);
+      y+=8;
+
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...dark);
+      doc.text('Result declared on: June 2026',margin,y);
+      doc.text('Generated on: '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),pageW-margin,y,{align:'right'});
+      y+=10;
+
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...navy);
+      doc.text('Directorate of Board of Secondary Education (DBSE), Government of NCT of Delhi',pageW/2,285,{align:'center'});
+
+      doc.save(`DBSE_Marksheet_${s.roll}.pdf`);
+    }catch(err){
+      alert('Could not generate PDF. Please try the Print option instead.');
+      console.error(err);
+    }
+    btn.innerHTML=origText;
+    btn.disabled=false;
+  },300);
+}
+
+document.getElementById('rollInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchResult();});
+</script>
+</body>
+</html>
